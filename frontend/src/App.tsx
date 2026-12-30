@@ -1,16 +1,17 @@
-import type { ReactNode } from 'react'
+﻿import type { ReactNode } from 'react'
 import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './auth/AuthProvider'
 import { RequireRole } from './auth/RequireRole'
 import { useAuth } from './auth/useAuth'
 import { AdminStationsPage } from './pages/AdminStationsPage'
+import { ExplorePage } from './pages/ExplorePage'
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage'
 import { LoginPage } from './pages/LoginPage'
 import { OwnerStationPage } from './pages/OwnerStationPage'
 import { OwnerStationsPage } from './pages/OwnerStationsPage'
 import { ResetPasswordPage } from './pages/ResetPasswordPage'
-import { RoleHomePage } from './pages/RoleHomePage'
 import { SignupPage } from './pages/SignupPage'
+import { StationPage } from './pages/StationPage'
 import { TermsPage } from './pages/TermsPage'
 import { VerifyEmailPage } from './pages/VerifyEmailPage'
 
@@ -75,7 +76,8 @@ export default function App() {
             <Route path="/reset-password" element={<ResetPasswordPage />} />
 
             <Route element={<RequireRole roles={['DRIVER']} />}>
-              <Route path="/explore" element={<RoleHomePage />} />
+              <Route path="/explore" element={<ExplorePage />} />
+              <Route path="/stations/:stationId" element={<StationPage />} />
             </Route>
             <Route element={<RequireRole roles={['OWNER']} />}>
               <Route path="/owner" element={<OwnerStationsPage />} />

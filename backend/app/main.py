@@ -1,4 +1,4 @@
-"""Application entry point: wiring, CORS and the shared error format."""
+﻿"""Application entry point: wiring, CORS and the shared error format."""
 
 import logging
 
@@ -9,7 +9,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
 from app.config import get_settings
-from app.routes import auth, stations, users
+from app.routes import auth, station_search, stations, users
 from app.services.auth_service import (
     AccountSuspended,
     AuthError,
@@ -82,6 +82,7 @@ def create_app() -> FastAPI:
     for router in (
         auth.router,
         users.router,
+        station_search.router,
         stations.public_router,
         stations.owner_router,
         stations.admin_router,
