@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+
+/* Colour tokens: change a value here and every screen follows. */
+:root {
+  color-scheme: light;
+  --surface: #f6f8f7;
+  --card: #ffffff;
+  --text: #111827;
+  --muted: #4b5563;
+  --border: #d1d5db;
+  --primary: #15803d;
+  --on-primary: #ffffff;
+  --danger: #b91c1c;
+}
+
+/* Follow the system setting unless the user has chosen light. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --surface: #0b1210;
+    --card: #131c19;
+    --text: #f3f4f6;
+    --muted: #a7b0ac;
+    --border: #2c3a35;
+    --primary: #4ade80;
+    --on-primary: #052e16;
+    --danger: #fca5a5;
+  }
+}
+
+/* The user chose dark in settings. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --surface: #0b1210;
+  --card: #131c19;
+  --text: #f3f4f6;
+  --muted: #a7b0ac;
+  --border: #2c3a35;
+  --primary: #4ade80;
+  --on-primary: #052e16;
+  --danger: #fca5a5;
+}
+
+/* Exposes the tokens as classes such as bg-card and text-primary. */
+@theme inline {
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-danger: var(--danger);
+}
+
+@layer base {
+  body {
+    min-height: 100vh;
+    background: var(--surface);
+    color: var(--text);
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 16px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
