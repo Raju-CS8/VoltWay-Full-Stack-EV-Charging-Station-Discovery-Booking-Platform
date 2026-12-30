@@ -1,11 +1,14 @@
-import { useState, type ReactNode } from 'react'
-import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
+import type { ReactNode } from 'react'
+import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './auth/AuthProvider'
+import { RequireRole } from './auth/RequireRole'
 import { useAuth } from './auth/useAuth'
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage'
 import { LoginPage } from './pages/LoginPage'
 import { ResetPasswordPage } from './pages/ResetPasswordPage'
+import { RoleHomePage } from './pages/RoleHomePage'
 import { SignupPage } from './pages/SignupPage'
+import { TermsPage } from './pages/TermsPage'
 import { VerifyEmailPage } from './pages/VerifyEmailPage'
 
 function Notice({ children }: { children: ReactNode }) {
@@ -43,36 +46,12 @@ function SessionGate({ children }: { children: ReactNode }) {
 }
 
 function NotFoundPage() {
-  const { user, logout } = useAuth()
-  const [failed, setFailed] = useState(false)
-
-  const handleLogout = () => {
-    setFailed(false)
-    logout().catch(() => setFailed(true))
-  }
-
   return (
     <Notice>
       <h1 className="text-2xl font-bold">Page not found</h1>
-      {user ? (
-        <>
-          <p className="text-muted">
-            Signed in as {user.name} ({user.role})
-          </p>
-          <button type="button" onClick={handleLogout} className="text-primary underline">
-            Log out
-          </button>
-          {failed && (
-            <p role="alert" className="text-danger">
-              Could not log out. Try again.
-            </p>
-          )}
-        </>
-      ) : (
-        <Link to="/login" className="text-primary underline">
-          Go to log in
-        </Link>
-      )}
+      <Link to="/" className="text-primary underline">
+        Go to the start page
+      </Link>
     </Notice>
   )
 }
@@ -83,11 +62,25 @@ export default function App() {
       <AuthProvider>
         <SessionGate>
           <Routes>
+            {/* LoginPage forwards signed-in users to their own home. */}
+            <Route path="/" element={<Navigate to="/login" replace />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/signup" element={<SignupPage />} />
+            <Route path="/terms" element={<TermsPage />} />
             <Route path="/verify-email" element={<VerifyEmailPage />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
             <Route path="/reset-password" element={<ResetPasswordPage />} />
+
+            <Route element={<RequireRole roles={['DRIVER']} />}>
+              <Route path="/explore" element={<RoleHomePage />} />
+            </Route>
+            <Route element={<RequireRole roles={['OWNER']} />}>
+              <Route path="/owner" element={<RoleHomePage />} />
+            </Route>
+            <Route element={<RequireRole roles={['ADMIN']} />}>
+              <Route path="/admin" element={<RoleHomePage />} />
+            </Route>
+
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </SessionGate>
