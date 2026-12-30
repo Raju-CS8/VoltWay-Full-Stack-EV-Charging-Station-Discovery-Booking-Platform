@@ -6,7 +6,14 @@ from alembic import context
 
 from app.config import get_settings
 from app.database import get_engine
-from app.models import login_attempt, token, user  # noqa: F401  (registers the tables)
+from app.models import (  # noqa: F401  (registers the tables)
+    audit_log,
+    charger,
+    login_attempt,
+    station,
+    token,
+    user,
+)
 from app.models.base import Base
 
 config = context.config
