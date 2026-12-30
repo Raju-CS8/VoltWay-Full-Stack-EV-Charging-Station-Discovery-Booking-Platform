@@ -3,8 +3,11 @@ import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './auth/AuthProvider'
 import { RequireRole } from './auth/RequireRole'
 import { useAuth } from './auth/useAuth'
+import { AdminStationsPage } from './pages/AdminStationsPage'
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage'
 import { LoginPage } from './pages/LoginPage'
+import { OwnerStationPage } from './pages/OwnerStationPage'
+import { OwnerStationsPage } from './pages/OwnerStationsPage'
 import { ResetPasswordPage } from './pages/ResetPasswordPage'
 import { RoleHomePage } from './pages/RoleHomePage'
 import { SignupPage } from './pages/SignupPage'
@@ -75,10 +78,11 @@ export default function App() {
               <Route path="/explore" element={<RoleHomePage />} />
             </Route>
             <Route element={<RequireRole roles={['OWNER']} />}>
-              <Route path="/owner" element={<RoleHomePage />} />
+              <Route path="/owner" element={<OwnerStationsPage />} />
+              <Route path="/owner/stations/:stationId" element={<OwnerStationPage />} />
             </Route>
             <Route element={<RequireRole roles={['ADMIN']} />}>
-              <Route path="/admin" element={<RoleHomePage />} />
+              <Route path="/admin" element={<AdminStationsPage />} />
             </Route>
 
             <Route path="*" element={<NotFoundPage />} />

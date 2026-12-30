@@ -9,7 +9,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
 from app.config import get_settings
-from app.routes import auth, users
+from app.routes import auth, stations, users
 from app.services.auth_service import (
     AccountSuspended,
     AuthError,
@@ -19,14 +19,25 @@ from app.services.auth_service import (
     InvalidLink,
     SessionExpired,
 )
+from app.services.station_service import (
+    ChargerLabelTaken,
+    ChargerNotFound,
+    StationError,
+    StationNotFound,
+    StationNotPending,
+)
 
-AUTH_ERROR_STATUS: dict[type[AuthError], int] = {
+ERROR_STATUS: dict[type[Exception], int] = {
     EmailTaken: status.HTTP_409_CONFLICT,
     InvalidCredentials: status.HTTP_401_UNAUTHORIZED,
     EmailNotVerified: status.HTTP_403_FORBIDDEN,
     AccountSuspended: status.HTTP_403_FORBIDDEN,
     InvalidLink: status.HTTP_400_BAD_REQUEST,
     SessionExpired: status.HTTP_401_UNAUTHORIZED,
+    StationNotFound: status.HTTP_404_NOT_FOUND,
+    ChargerNotFound: status.HTTP_404_NOT_FOUND,
+    StationNotPending: status.HTTP_409_CONFLICT,
+    ChargerLabelTaken: status.HTTP_409_CONFLICT,
 }
 
 
@@ -34,8 +45,8 @@ def error_response(status_code: int, code: str, message: str, **extra: object) -
     return JSONResponse({"code": code, "message": message, **extra}, status_code=status_code)
 
 
-async def handle_auth_error(_: Request, error: AuthError) -> JSONResponse:
-    return error_response(AUTH_ERROR_STATUS[type(error)], error.code, error.message)
+async def handle_domain_error(_: Request, error: AuthError | StationError) -> JSONResponse:
+    return error_response(ERROR_STATUS[type(error)], error.code, error.message)
 
 
 async def handle_validation_error(_: Request, error: RequestValidationError) -> JSONResponse:
@@ -60,14 +71,22 @@ def create_app() -> FastAPI:
         CORSMiddleware,
         allow_origins=[str(settings.frontend_origin).rstrip("/")],
         allow_credentials=True,
-        allow_methods=["GET", "POST", "PATCH", "DELETE"],
+        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
         allow_headers=["Authorization", "Content-Type"],
     )
-    app.add_exception_handler(AuthError, handle_auth_error)
+    app.add_exception_handler(AuthError, handle_domain_error)
+    app.add_exception_handler(StationError, handle_domain_error)
     app.add_exception_handler(RequestValidationError, handle_validation_error)
     app.add_exception_handler(HTTPException, handle_http_error)
-    app.include_router(auth.router, prefix=auth.API_PREFIX)
-    app.include_router(users.router, prefix=auth.API_PREFIX)
+
+    for router in (
+        auth.router,
+        users.router,
+        stations.public_router,
+        stations.owner_router,
+        stations.admin_router,
+    ):
+        app.include_router(router, prefix=auth.API_PREFIX)
     return app
 
 

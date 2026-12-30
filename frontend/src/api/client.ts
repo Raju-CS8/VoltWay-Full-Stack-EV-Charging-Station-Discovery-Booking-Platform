@@ -1,4 +1,4 @@
-/** The single entry point for calls to the backend. */
+﻿/** The single entry point for calls to the backend. */
 
 const API_PREFIX = '/api/v1'
 
@@ -37,7 +37,7 @@ export class ApiError extends Error {
 }
 
 interface RequestOptions {
-  method?: 'GET' | 'POST' | 'PATCH' | 'DELETE'
+  method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
   body?: unknown
   signal?: AbortSignal
 }
