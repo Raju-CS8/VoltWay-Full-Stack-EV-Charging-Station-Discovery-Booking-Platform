@@ -1,4 +1,4 @@
-import { useState, type ComponentProps } from 'react'
+﻿import { useState, type ComponentProps } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import { ApiError, type User } from '../api/client'
 import { useAuth } from '../auth/useAuth'
@@ -20,7 +20,7 @@ export function LoginPage() {
   const requestedPath = (location.state as { from?: string } | null)?.from
 
   if (status === 'authenticated' && user) {
-    return <Navigate to={requestedPath ?? HOME_BY_ROLE[user.role]} replace />
+    return <Navigate to={requestedPath?.startsWith(HOME_BY_ROLE[user.role]) ? requestedPath : HOME_BY_ROLE[user.role]} replace />
   }
 
   const handleSubmit: ComponentProps<'form'>['onSubmit'] = async (event) => {
