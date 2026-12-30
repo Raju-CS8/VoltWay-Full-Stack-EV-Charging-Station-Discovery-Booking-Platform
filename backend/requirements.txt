@@ -3,5 +3,9 @@ uvicorn[standard]
 sqlalchemy
 alembic
 psycopg[binary]
+pydantic-settings
+PyJWT
+argon2-cffi
+email-validator
 pytest
 httpx
