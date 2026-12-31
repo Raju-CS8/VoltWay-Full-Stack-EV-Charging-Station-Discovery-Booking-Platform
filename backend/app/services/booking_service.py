@@ -1,4 +1,4 @@
-"""Booking rules: who may book which slot, and how a booking changes."""
+﻿"""Booking rules: who may book which slot, and how a booking changes."""
 
 import secrets
 from dataclasses import dataclass
@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.models.booking import Booking, BookingStatus
 from app.models.charger import Charger, ChargerStatus
+from app.models.charging import ChargingSession
 from app.models.station import Station, StationApproval
 from app.models.user import User
 from app.repositories.booking_repository import BookingRepository
@@ -166,6 +167,7 @@ class BookingService:
         if booking.status is BookingStatus.CONFIRMED:
             if not booking.start_at <= self._now() <= booking.start_at + window:
                 raise CheckInClosed
+        self._session.add(ChargingSession(booking_id=booking.id))
         return self._change(booking, BookingStatus.ACTIVE)
 
     def _change(self, booking: Booking, new_status: BookingStatus) -> Booking:

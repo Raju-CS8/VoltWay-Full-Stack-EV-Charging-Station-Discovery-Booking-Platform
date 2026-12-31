@@ -9,7 +9,11 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
 from app.config import get_settings
-from app.routes import auth, bookings, station_search, stations, users
+from app.monitor import lifespan
+from app import live
+from app.services.charging_service import SessionNotFound
+from app.services.device_service import UnknownCharger
+from app.routes import auth, bookings, charging, station_search, stations, users
 from app.services.auth_service import (
     AccountSuspended,
     AuthError,
@@ -43,6 +47,7 @@ ERROR_STATUS: dict[type[Exception], int] = {
     ChargerNotFound: status.HTTP_404_NOT_FOUND,
     StationNotPending: status.HTTP_409_CONFLICT,
     ChargerLabelTaken: status.HTTP_409_CONFLICT,
+    SessionNotFound: 404, UnknownCharger: 404,
     BookingNotFound: 404, InvalidSlot: 422, ChargerUnavailable: 409, SlotTaken: 409,
     BookingLimitReached: 409, RequestKeyReused: 409, InvalidChange: 409, CheckInClosed: 409,
 }
@@ -73,7 +78,7 @@ def create_app() -> FastAPI:
     logging.basicConfig(level=logging.INFO)
     settings = get_settings()
 
-    app = FastAPI(title=settings.app_name)
+    app = FastAPI(title=settings.app_name, lifespan=lifespan)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[str(settings.frontend_origin).rstrip("/")],
@@ -95,6 +100,9 @@ def create_app() -> FastAPI:
         stations.owner_router,
         stations.admin_router,
         bookings.router,
+        charging.device_router,
+        charging.session_router,
+        live.router,
         bookings.charger_router,
     ):
         app.include_router(router, prefix=auth.API_PREFIX)
@@ -102,4 +110,7 @@ def create_app() -> FastAPI:
 
 
 app = create_app()
+
+
+
 

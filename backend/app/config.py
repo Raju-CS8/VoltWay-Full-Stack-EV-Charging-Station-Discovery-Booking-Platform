@@ -1,4 +1,4 @@
-"""Application settings, validated once at startup."""
+﻿"""Application settings, validated once at startup."""
 
 from enum import Enum
 from functools import lru_cache
@@ -45,6 +45,10 @@ class Settings(BaseSettings):
     booking_checkin_window_minutes: PositiveInt
     # Station opening hours are local times in this zone.
     station_timezone: ZoneInfo
+
+    # Shared secret that chargers send with every message.
+    device_key: SecretStr = Field(min_length=32)
+    charger_timeout_seconds: PositiveInt
 
     frontend_origin: AnyHttpUrl
     cookie_secure: bool

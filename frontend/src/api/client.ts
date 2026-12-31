@@ -113,3 +113,7 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
   }
   return parse<T>(response)
 }
+
+export function getAccessToken(): string | null {
+  return accessToken
+}
