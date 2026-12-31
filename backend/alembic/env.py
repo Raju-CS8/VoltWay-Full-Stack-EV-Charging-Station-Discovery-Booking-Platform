@@ -1,4 +1,4 @@
-"""Alembic environment: uses the application's own settings and models."""
+﻿"""Alembic environment: uses the application's own settings and models."""
 
 from logging.config import fileConfig
 
@@ -8,6 +8,7 @@ from app.config import get_settings
 from app.database import get_engine
 from app.models import (  # noqa: F401  (registers the tables)
     audit_log,
+    booking,
     charger,
     login_attempt,
     station,
