@@ -22,7 +22,7 @@ and billing are planned.
 | 2 | Stations, chargers, admin approval, activity log | Built |
 | 3 | Map, search, filters, station details | Built; search has no automated tests |
 | 4 | Booking: slots, cancel, check-in, expiry | Built; owner booking view and reminders not built |
-| 5 | Charger simulator, live sessions, billing | Not started |
+| 5 | Charger simulator, live sessions, billing | Built (simulated) |
 | 6 | Dashboards, notifications, faults, settings | Not started |
 | 7 | Frontend and load tests, Docker, CI, AWS | Not started |
 
@@ -110,6 +110,10 @@ npm run dev
 Open http://localhost:5173/login. In development, verification and reset links are
 printed in the backend terminal instead of being emailed.
 
+## Charger simulator
+
+From the project root, with the backend running: `.\backend\.venv\Scripts\python.exe simulator\simulator.py CHARGER_ID`
+
 ## API overview (prefix `/api/v1`)
 
 | Area | Endpoints |
@@ -141,3 +145,4 @@ releases.
 
 Real charger integration, a payment gateway, an email provider, legal terms and a
 privacy policy, a security review, backups and monitoring are all still required.
+

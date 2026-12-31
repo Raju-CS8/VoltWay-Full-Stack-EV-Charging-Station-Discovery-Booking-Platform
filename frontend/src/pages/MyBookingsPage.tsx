@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   cancelBooking,
@@ -135,9 +135,10 @@ export function MyBookingsPage() {
             )}
             {booking.status === 'ACTIVE' && (
               <p className="text-sm">
-                Checked in. Live charging and the bill are not built yet.
+                Checked in.
               </p>
             )}
+          {['ACTIVE', 'COMPLETED', 'FAILED'].includes(booking.status) && (<Link to={`/sessions/${booking.id}`} className="font-semibold text-primary underline">{booking.status === 'ACTIVE' ? 'View session' : 'View receipt'}</Link>)}
           </li>
         ))}
       </ul>

@@ -12,6 +12,7 @@ import { LoginPage } from './pages/LoginPage'
 import { OwnerStationPage } from './pages/OwnerStationPage'
 import { OwnerStationsPage } from './pages/OwnerStationsPage'
 import { ResetPasswordPage } from './pages/ResetPasswordPage'
+import { SessionPage } from './pages/SessionPage'
 import { SignupPage } from './pages/SignupPage'
 import { StationPage } from './pages/StationPage'
 import { TermsPage } from './pages/TermsPage'
@@ -82,6 +83,7 @@ export default function App() {
               <Route path="/stations/:stationId" element={<StationPage />} />
               <Route path="/stations/:stationId/book/:chargerId" element={<BookingPage />} />
               <Route path="/bookings" element={<MyBookingsPage />} />
+              <Route path="/sessions/:bookingId" element={<SessionPage />} />
             </Route>
             <Route element={<RequireRole roles={['OWNER']} />}>
               <Route path="/owner" element={<OwnerStationsPage />} />
@@ -98,4 +100,5 @@ export default function App() {
     </BrowserRouter>
   )
 }
+
 

@@ -1,4 +1,4 @@
-import tailwindcss from '@tailwindcss/vite'
+﻿import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
 
@@ -17,7 +17,7 @@ export default defineConfig(({ command, mode }) => {
       strictPort: true,
       // The browser sees one origin, so the refresh cookie works.
       proxy: {
-        '/api': { target: env.API_PROXY_TARGET, changeOrigin: true },
+        '/api': { target: env.API_PROXY_TARGET, changeOrigin: true, ws: true },
       },
     },
   }
