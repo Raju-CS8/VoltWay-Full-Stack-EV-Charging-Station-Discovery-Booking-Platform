@@ -9,7 +9,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
 from app.config import get_settings
-from app.routes import auth, station_search, stations, users
+from app.routes import auth, bookings, station_search, stations, users
 from app.services.auth_service import (
     AccountSuspended,
     AuthError,
@@ -27,6 +27,11 @@ from app.services.station_service import (
     StationNotPending,
 )
 
+from app.services.booking_service import (
+    BookingError, BookingLimitReached, BookingNotFound, ChargerUnavailable,
+    CheckInClosed, InvalidChange, InvalidSlot, RequestKeyReused, SlotTaken,
+)
+
 ERROR_STATUS: dict[type[Exception], int] = {
     EmailTaken: status.HTTP_409_CONFLICT,
     InvalidCredentials: status.HTTP_401_UNAUTHORIZED,
@@ -38,6 +43,8 @@ ERROR_STATUS: dict[type[Exception], int] = {
     ChargerNotFound: status.HTTP_404_NOT_FOUND,
     StationNotPending: status.HTTP_409_CONFLICT,
     ChargerLabelTaken: status.HTTP_409_CONFLICT,
+    BookingNotFound: 404, InvalidSlot: 422, ChargerUnavailable: 409, SlotTaken: 409,
+    BookingLimitReached: 409, RequestKeyReused: 409, InvalidChange: 409, CheckInClosed: 409,
 }
 
 
@@ -76,6 +83,7 @@ def create_app() -> FastAPI:
     )
     app.add_exception_handler(AuthError, handle_domain_error)
     app.add_exception_handler(StationError, handle_domain_error)
+    app.add_exception_handler(BookingError, handle_domain_error)
     app.add_exception_handler(RequestValidationError, handle_validation_error)
     app.add_exception_handler(HTTPException, handle_http_error)
 
@@ -86,9 +94,12 @@ def create_app() -> FastAPI:
         stations.public_router,
         stations.owner_router,
         stations.admin_router,
+        bookings.router,
+        bookings.charger_router,
     ):
         app.include_router(router, prefix=auth.API_PREFIX)
     return app
 
 
 app = create_app()
+

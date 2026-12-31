@@ -4,6 +4,8 @@ import { AuthProvider } from './auth/AuthProvider'
 import { RequireRole } from './auth/RequireRole'
 import { useAuth } from './auth/useAuth'
 import { AdminStationsPage } from './pages/AdminStationsPage'
+import { BookingPage } from './pages/BookingPage'
+import { MyBookingsPage } from './pages/MyBookingsPage'
 import { ExplorePage } from './pages/ExplorePage'
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage'
 import { LoginPage } from './pages/LoginPage'
@@ -78,6 +80,8 @@ export default function App() {
             <Route element={<RequireRole roles={['DRIVER']} />}>
               <Route path="/explore" element={<ExplorePage />} />
               <Route path="/stations/:stationId" element={<StationPage />} />
+              <Route path="/stations/:stationId/book/:chargerId" element={<BookingPage />} />
+              <Route path="/bookings" element={<MyBookingsPage />} />
             </Route>
             <Route element={<RequireRole roles={['OWNER']} />}>
               <Route path="/owner" element={<OwnerStationsPage />} />
@@ -94,3 +98,4 @@ export default function App() {
     </BrowserRouter>
   )
 }
+

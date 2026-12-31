@@ -3,6 +3,7 @@
 from enum import Enum
 from functools import lru_cache
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from pydantic import AnyHttpUrl, Field, PositiveInt, PostgresDsn, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -36,6 +37,14 @@ class Settings(BaseSettings):
 
     login_max_attempts: PositiveInt
     login_window_minutes: PositiveInt
+
+    booking_slot_minutes: int = Field(gt=0, le=60)
+    booking_max_slots: PositiveInt
+    booking_max_upcoming: PositiveInt
+    booking_advance_days: PositiveInt
+    booking_checkin_window_minutes: PositiveInt
+    # Station opening hours are local times in this zone.
+    station_timezone: ZoneInfo
 
     frontend_origin: AnyHttpUrl
     cookie_secure: bool

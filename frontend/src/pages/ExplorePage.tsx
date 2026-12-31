@@ -56,6 +56,7 @@ export function ExplorePage() {
     <main className="mx-auto min-h-screen w-full max-w-6xl space-y-4 px-4 py-4">
       <header className="flex items-center justify-between gap-4">
         <h1 className="text-2xl font-bold">Explore stations</h1>
+        <Link to="/bookings" className="ml-auto text-primary underline">My bookings</Link>
         <button type="button" onClick={handleLogout} className="text-primary underline">
           Log out
         </button>
@@ -127,3 +128,4 @@ export function ExplorePage() {
     </main>
   )
 }
+

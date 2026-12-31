@@ -1,4 +1,4 @@
-"""Charger model. A charger belongs to one station."""
+﻿"""Charger model. A charger belongs to one station."""
 
 from datetime import datetime
 from decimal import Decimal
@@ -7,9 +7,10 @@ from enum import Enum
 from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Numeric, String
 from sqlalchemy import Enum as SqlEnum
 from sqlalchemy import UniqueConstraint, false
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base, TimestampMixin
+from app.models.station import Station
 
 
 class ConnectorType(str, Enum):
@@ -65,3 +66,6 @@ class Charger(TimestampMixin, Base):
     last_heartbeat: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     # Set by the owner, independently of what the charger reports.
     out_of_service: Mapped[bool] = mapped_column(server_default=false())
+
+    station: Mapped[Station] = relationship(lazy="selectin")
+
