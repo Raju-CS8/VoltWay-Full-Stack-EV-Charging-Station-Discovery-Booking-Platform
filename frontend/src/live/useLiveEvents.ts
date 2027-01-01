@@ -30,7 +30,7 @@ export function useLiveEvents(onEvent: (event: LiveEvent) => void): boolean {
 
     const connect = () => {
       const scheme = window.location.protocol === 'https:' ? 'wss' : 'ws'
-      const current = new WebSocket(`${scheme}://${window.location.host}/api/v1/ws`)
+      const current = new WebSocket(import.meta.env.VITE_WS_URL || `${scheme}://${window.location.host}/api/v1/ws`)
       socket = current
 
       current.onopen = () => current.send(JSON.stringify({ token: getAccessToken() }))
@@ -64,3 +64,4 @@ export function useLiveEvents(onEvent: (event: LiveEvent) => void): boolean {
 
   return connected
 }
+
