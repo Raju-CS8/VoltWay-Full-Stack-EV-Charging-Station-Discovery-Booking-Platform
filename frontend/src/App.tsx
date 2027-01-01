@@ -1,5 +1,5 @@
 ﻿import type { ReactNode } from 'react'
-import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './auth/AuthProvider'
 import { RequireRole } from './auth/RequireRole'
 import { useAuth } from './auth/useAuth'
@@ -9,6 +9,7 @@ import { BookingPage } from './pages/BookingPage'
 import { MyBookingsPage } from './pages/MyBookingsPage'
 import { ExplorePage } from './pages/ExplorePage'
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage'
+import { LandingPage } from './pages/LandingPage'
 import { LoginPage } from './pages/LoginPage'
 import { OwnerDashboardPage } from './pages/OwnerDashboardPage'
 import { OwnerStationPage } from './pages/OwnerStationPage'
@@ -72,8 +73,8 @@ export default function App() {
       <AuthProvider>
         <SessionGate>
           <Routes>
-            {/* LoginPage forwards signed-in users to their own home. */}
-            <Route path="/" element={<Navigate to="/login" replace />} />
+            
+            <Route path="/" element={<LandingPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/signup" element={<SignupPage />} />
             <Route path="/terms" element={<TermsPage />} />
@@ -108,6 +109,7 @@ export default function App() {
     </BrowserRouter>
   )
 }
+
 
 
 
