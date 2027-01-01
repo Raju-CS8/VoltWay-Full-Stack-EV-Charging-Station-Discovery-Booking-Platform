@@ -24,7 +24,7 @@ and billing are planned.
 | 4 | Booking: slots, cancel, check-in, expiry | Built; owner booking view and reminders not built |
 | 5 | Charger simulator, live sessions, billing | Built (simulated) |
 | 6 | Dashboards, notifications, faults, settings | Built; notification preferences not built |
-| 7 | Frontend and load tests, Docker, CI, AWS | Not started |
+| 7 | Testing and deployment | CI, tests and load test done; Docker skipped; Vercel and Render pending |
 
 ## Tech stack
 
@@ -133,8 +133,7 @@ cd backend
 ```
 
 Tests cover authentication, access control, the login limit and station rules. They
-use the `chargeslot_test` database and clear its tables. There are no frontend tests
-yet.
+use the `chargeslot_test` database and clear its tables. Frontend: `npm test` (API client) and `npx playwright test` (browser journey, needs both servers and `E2E_EMAIL`, `E2E_PASSWORD`).
 
 ## Git workflow
 
@@ -146,4 +145,9 @@ releases.
 Real charger integration, a payment gateway, an email provider, legal terms and a
 privacy policy, a security review, backups and monitoring are all still required.
 
+
+
+## Load test (local laptop, little data, 2027-01-01)
+
+50 users for 1 minute on public read endpoints: 1,388 requests, 0 failures, median 15 ms, 95th percentile 56 ms, 99th percentile 150 ms.
 
