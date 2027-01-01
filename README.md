@@ -151,3 +151,7 @@ privacy policy, a security review, backups and monitoring are all still required
 
 50 users for 1 minute on public read endpoints: 1,388 requests, 0 failures, median 15 ms, 95th percentile 56 ms, 99th percentile 150 ms.
 
+
+## Live demo
+
+https://volt-way-full-stack-ev-charging-sta.vercel.app (simulated chargers and payments)
