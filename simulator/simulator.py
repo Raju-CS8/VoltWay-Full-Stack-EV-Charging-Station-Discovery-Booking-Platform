@@ -4,6 +4,7 @@ Type a command and press Enter: offline, fault, duplicate, late, recover, quit
 """
 
 import argparse
+import os
 import threading
 import time
 from pathlib import Path
@@ -79,7 +80,7 @@ def main() -> None:
     parser.add_argument("--speed", type=int, default=1, help="speed up energy for demos")
     args = parser.parse_args()
 
-    key = dotenv_values(ENV_FILE).get("DEVICE_KEY")
+    key = os.environ.get("DEVICE_KEY") or dotenv_values(ENV_FILE).get("DEVICE_KEY")
     if not key:
         raise SystemExit(f"DEVICE_KEY is missing from {ENV_FILE}")
 
@@ -115,3 +116,4 @@ if __name__ == "__main__":
         main()
     except KeyboardInterrupt:
         print("Simulator stopped.")
+
