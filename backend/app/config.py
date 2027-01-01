@@ -5,7 +5,7 @@ from functools import lru_cache
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from pydantic import AnyHttpUrl, Field, PositiveInt, PostgresDsn, SecretStr, model_validator
+from pydantic import AnyHttpUrl, Field, PositiveInt, PostgresDsn, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ENV_FILE = Path(__file__).resolve().parents[1] / ".env"
@@ -53,6 +53,12 @@ class Settings(BaseSettings):
     frontend_origin: AnyHttpUrl
     cookie_secure: bool
 
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def use_psycopg_driver(cls, value: str) -> str:
+        # Hosting providers give "postgresql://", which would select another driver.
+        return value.replace("postgresql://", "postgresql+psycopg://", 1)
+
     @model_validator(mode="after")
     def require_secure_cookie_in_production(self) -> "Settings":
         if self.environment is Environment.PRODUCTION and not self.cookie_secure:
@@ -64,3 +70,4 @@ class Settings(BaseSettings):
 def get_settings() -> Settings:
     """Return the cached settings; usable as a FastAPI dependency."""
     return Settings()
+
