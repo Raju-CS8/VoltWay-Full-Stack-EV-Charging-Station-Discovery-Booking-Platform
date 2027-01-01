@@ -1,3 +1,4 @@
+﻿import { NotificationMenu } from '../components/NotificationMenu'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { createStation, listMyStations, type Station, type StationInput } from '../api/stations'
@@ -40,6 +41,9 @@ export function OwnerStationsPage() {
     <main className="mx-auto min-h-screen w-full max-w-2xl space-y-6 px-4 py-8">
       <header className="flex items-center justify-between gap-4">
         <h1 className="text-2xl font-bold">My stations</h1>
+        <Link to="/owner/dashboard" className="ml-auto text-primary underline">Dashboard</Link>
+        <NotificationMenu />
+        <Link to="/settings" className="text-primary underline">Settings</Link>
         <button type="button" onClick={handleLogout} className="text-primary underline">
           Log out
         </button>
@@ -85,3 +89,5 @@ export function OwnerStationsPage() {
     </main>
   )
 }
+
+

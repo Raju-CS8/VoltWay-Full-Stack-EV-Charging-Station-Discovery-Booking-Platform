@@ -1,3 +1,4 @@
+﻿import { ReportFault } from '../components/FaultReports'
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { getStation, type Charger, type ConnectorType, type StationDetail } from '../api/stations'
@@ -75,12 +76,15 @@ export function StationPage() {
                 <p className="text-sm font-medium">
                   {charger.out_of_service ? 'Out of service' : STATUS_LABEL[charger.status]}
                 </p>
+              {!charger.out_of_service && charger.status !== 'FAULTY' && (<Link to={`/stations/${station.id}/book/${charger.id}`} className="font-semibold text-primary underline">Book</Link>)}
+                <ReportFault chargerId={charger.id} />
               </li>
             ))}
           </ul>
-          <p className="text-sm text-muted">Booking is not available yet.</p>
+          
         </>
       )}
     </main>
   )
 }
+

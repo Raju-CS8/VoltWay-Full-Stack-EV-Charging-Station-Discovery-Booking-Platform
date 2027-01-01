@@ -1,10 +1,11 @@
-"""Application settings, validated once at startup."""
+﻿"""Application settings, validated once at startup."""
 
 from enum import Enum
 from functools import lru_cache
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
-from pydantic import AnyHttpUrl, Field, PositiveInt, PostgresDsn, SecretStr, model_validator
+from pydantic import AnyHttpUrl, Field, PositiveInt, PostgresDsn, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ENV_FILE = Path(__file__).resolve().parents[1] / ".env"
@@ -37,8 +38,26 @@ class Settings(BaseSettings):
     login_max_attempts: PositiveInt
     login_window_minutes: PositiveInt
 
+    booking_slot_minutes: int = Field(gt=0, le=60)
+    booking_max_slots: PositiveInt
+    booking_max_upcoming: PositiveInt
+    booking_advance_days: PositiveInt
+    booking_checkin_window_minutes: PositiveInt
+    # Station opening hours are local times in this zone.
+    station_timezone: ZoneInfo
+
+    # Shared secret that chargers send with every message.
+    device_key: SecretStr = Field(min_length=32)
+    charger_timeout_seconds: PositiveInt
+
     frontend_origin: AnyHttpUrl
     cookie_secure: bool
+
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def use_psycopg_driver(cls, value: str) -> str:
+        # Hosting providers give "postgresql://", which would select another driver.
+        return value.replace("postgresql://", "postgresql+psycopg://", 1)
 
     @model_validator(mode="after")
     def require_secure_cookie_in_production(self) -> "Settings":
@@ -51,3 +70,4 @@ class Settings(BaseSettings):
 def get_settings() -> Settings:
     """Return the cached settings; usable as a FastAPI dependency."""
     return Settings()
+
