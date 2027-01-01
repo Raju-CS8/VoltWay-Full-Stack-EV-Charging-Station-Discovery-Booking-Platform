@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { searchStations, type MapArea, type SearchFilters, type StationSummary } from '../api/search'
 import type { ConnectorType } from '../api/stations'
 import { useAuth } from '../auth/useAuth'
+import { NotificationMenu } from '../components/NotificationMenu'
 import { StationMap } from '../components/StationMap'
 
 const FIELD = 'w-full rounded-lg border border-border bg-card px-3 py-2'
@@ -57,6 +58,8 @@ export function ExplorePage() {
       <header className="flex items-center justify-between gap-4">
         <h1 className="text-2xl font-bold">Explore stations</h1>
         <Link to="/bookings" className="ml-auto text-primary underline">My bookings</Link>
+        <NotificationMenu />
+        <Link to="/settings" className="text-primary underline">Settings</Link>
         <button type="button" onClick={handleLogout} className="text-primary underline">
           Log out
         </button>
@@ -128,4 +131,6 @@ export function ExplorePage() {
     </main>
   )
 }
+
+
 

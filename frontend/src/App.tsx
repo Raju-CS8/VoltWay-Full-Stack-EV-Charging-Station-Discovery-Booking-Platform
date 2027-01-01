@@ -4,15 +4,18 @@ import { AuthProvider } from './auth/AuthProvider'
 import { RequireRole } from './auth/RequireRole'
 import { useAuth } from './auth/useAuth'
 import { AdminStationsPage } from './pages/AdminStationsPage'
+import { AdminUsersPage } from './pages/AdminUsersPage'
 import { BookingPage } from './pages/BookingPage'
 import { MyBookingsPage } from './pages/MyBookingsPage'
 import { ExplorePage } from './pages/ExplorePage'
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage'
 import { LoginPage } from './pages/LoginPage'
+import { OwnerDashboardPage } from './pages/OwnerDashboardPage'
 import { OwnerStationPage } from './pages/OwnerStationPage'
 import { OwnerStationsPage } from './pages/OwnerStationsPage'
 import { ResetPasswordPage } from './pages/ResetPasswordPage'
 import { SessionPage } from './pages/SessionPage'
+import { SettingsPage } from './pages/SettingsPage'
 import { SignupPage } from './pages/SignupPage'
 import { StationPage } from './pages/StationPage'
 import { TermsPage } from './pages/TermsPage'
@@ -87,12 +90,17 @@ export default function App() {
             </Route>
             <Route element={<RequireRole roles={['OWNER']} />}>
               <Route path="/owner" element={<OwnerStationsPage />} />
+              <Route path="/owner/dashboard" element={<OwnerDashboardPage />} />
               <Route path="/owner/stations/:stationId" element={<OwnerStationPage />} />
             </Route>
             <Route element={<RequireRole roles={['ADMIN']} />}>
               <Route path="/admin" element={<AdminStationsPage />} />
+              <Route path="/admin/users" element={<AdminUsersPage />} />
             </Route>
 
+            <Route element={<RequireRole roles={['DRIVER', 'OWNER', 'ADMIN']} />}>
+              <Route path="/settings" element={<SettingsPage />} />
+            </Route>
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </SessionGate>
@@ -100,5 +108,8 @@ export default function App() {
     </BrowserRouter>
   )
 }
+
+
+
 
 

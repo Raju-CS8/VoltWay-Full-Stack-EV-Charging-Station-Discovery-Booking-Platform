@@ -23,7 +23,7 @@ and billing are planned.
 | 3 | Map, search, filters, station details | Built; search has no automated tests |
 | 4 | Booking: slots, cancel, check-in, expiry | Built; owner booking view and reminders not built |
 | 5 | Charger simulator, live sessions, billing | Built (simulated) |
-| 6 | Dashboards, notifications, faults, settings | Not started |
+| 6 | Dashboards, notifications, faults, settings | Built; notification preferences not built |
 | 7 | Frontend and load tests, Docker, CI, AWS | Not started |
 
 ## Tech stack
@@ -145,4 +145,5 @@ releases.
 
 Real charger integration, a payment gateway, an email provider, legal terms and a
 privacy policy, a security review, backups and monitoring are all still required.
+
 
