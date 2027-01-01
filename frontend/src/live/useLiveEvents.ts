@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import { getAccessToken, refreshSession } from '../api/client'
 
 export interface LiveEvent {
   /** "ready" means connected: reload, because events may have been missed. */
-  type: 'ready' | 'charger.status' | 'booking.updated' | 'session.reading'
+  type: 'ready' | 'charger.status' | 'booking.updated' | 'session.reading' | 'notification.new'
   booking_id?: number
   charger_id?: number
   station_id?: number

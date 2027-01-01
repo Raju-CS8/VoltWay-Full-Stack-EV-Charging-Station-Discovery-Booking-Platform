@@ -11,6 +11,7 @@ from starlette.exceptions import HTTPException
 from app.config import get_settings
 from app.monitor import lifespan
 from app import live
+from app.routes import account, admin_users, fault_reports, notifications, owner_dashboard
 from app.services.charging_service import SessionNotFound
 from app.services.device_service import UnknownCharger
 from app.routes import auth, bookings, charging, station_search, stations, users
@@ -103,6 +104,11 @@ def create_app() -> FastAPI:
         charging.device_router,
         charging.session_router,
         live.router,
+        notifications.router,
+        owner_dashboard.router,
+        account.router,
+        admin_users.router,
+        fault_reports.router,
         bookings.charger_router,
     ):
         app.include_router(router, prefix=auth.API_PREFIX)
@@ -110,6 +116,11 @@ def create_app() -> FastAPI:
 
 
 app = create_app()
+
+
+
+
+
 
 
 

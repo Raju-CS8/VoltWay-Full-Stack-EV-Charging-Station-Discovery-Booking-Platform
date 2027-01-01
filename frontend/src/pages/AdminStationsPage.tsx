@@ -1,3 +1,4 @@
+﻿import { Link } from 'react-router-dom'
 import { useEffect, useState, type ComponentProps } from 'react'
 import {
   approveStation,
@@ -50,6 +51,8 @@ export function AdminStationsPage() {
     <main className="mx-auto min-h-screen w-full max-w-2xl space-y-6 px-4 py-8">
       <header className="flex items-center justify-between gap-4">
         <h1 className="text-2xl font-bold">Stations to review</h1>
+        <Link to="/admin/users" className="ml-auto text-primary underline">Users</Link>
+        <Link to="/settings" className="text-primary underline">Settings</Link>
         <button type="button" onClick={handleLogout} className="text-primary underline">
           Log out
         </button>
@@ -112,3 +115,4 @@ export function AdminStationsPage() {
     </main>
   )
 }
+

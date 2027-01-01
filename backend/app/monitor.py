@@ -10,6 +10,7 @@ from fastapi import FastAPI
 from app.config import get_settings
 from app.database import get_session_factory
 from app.live import start_listener
+from app.routes.notifications import create_reminders
 from app.repositories.booking_repository import BookingRepository
 from app.services.charging_service import ChargingService
 from app.services.device_service import DeviceService
@@ -28,6 +29,7 @@ def run_checks() -> None:
 
         window = timedelta(minutes=settings.booking_checkin_window_minutes)
         BookingRepository(session).expire_missed(datetime.now(timezone.utc) - window)
+        create_reminders(session)
         session.commit()
 
 
@@ -51,3 +53,4 @@ async def lifespan(_: FastAPI):
     task.cancel()
     with suppress(asyncio.CancelledError):
         await task
+

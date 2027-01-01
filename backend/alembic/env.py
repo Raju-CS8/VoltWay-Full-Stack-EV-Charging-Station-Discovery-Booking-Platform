@@ -11,7 +11,9 @@ from app.models import (  # noqa: F401  (registers the tables)
     booking,
     charger,
     charging,
+    fault_report,
     login_attempt,
+    notification,
     station,
     token,
     user,
@@ -54,4 +56,6 @@ if context.is_offline_mode():
     run_migrations_offline()
 else:
     run_migrations_online()
+
+
 
