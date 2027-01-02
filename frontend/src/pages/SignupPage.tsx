@@ -2,16 +2,14 @@ import { useState, type ComponentProps } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { ApiError, apiRequest } from '../api/client'
 import { useAuth } from '../auth/useAuth'
+import { AuthLayout } from '../components/AuthLayout'
 import { FormField } from '../components/FormField'
 import { SubmitButton } from '../components/SubmitButton'
 
 const ROLE_OPTIONS = [
-  { value: 'DRIVER', label: 'Driver' },
-  { value: 'OWNER', label: 'Station owner' },
+  { value: 'DRIVER', label: 'Driver', hint: 'Find and book chargers' },
+  { value: 'OWNER', label: 'Station owner', hint: 'List your chargers' },
 ]
-
-const CARD = 'space-y-6 rounded-2xl border border-border bg-card p-6 shadow-sm'
-const PAGE = 'mx-auto flex min-h-screen w-full max-w-sm flex-col justify-center px-4 py-8'
 
 export function SignupPage() {
   const { status } = useAuth()
@@ -30,10 +28,7 @@ export function SignupPage() {
     try {
       await apiRequest('/auth/signup', {
         method: 'POST',
-        body: {
-          ...Object.fromEntries(form),
-          accept_terms: form.has('accept_terms'),
-        },
+        body: { ...Object.fromEntries(form), accept_terms: form.has('accept_terms') },
       })
       setSentTo(email)
     } catch (cause) {
@@ -45,104 +40,105 @@ export function SignupPage() {
 
   if (sentTo) {
     return (
-      <main className={PAGE}>
-        <div className={CARD}>
-          <h1 className="text-2xl font-bold">Check your email</h1>
-          <p>We sent a verification link to {sentTo}.</p>
-          <p className="text-sm text-muted">
-            Demo: the link is printed in the server log instead of being emailed.
-          </p>
-          <Link to="/login" className="text-primary underline">
-            Go to log in
-          </Link>
-        </div>
-      </main>
+      <AuthLayout title="Verify your account">
+        <p>A verification link was created for {sentTo}.</p>
+        <p className="text-sm text-muted">
+          Demo: the link is written to the server log instead of being emailed.
+        </p>
+        <Link to="/login" className="text-primary underline">
+          Go to log in
+        </Link>
+      </AuthLayout>
     )
   }
 
   return (
-    <main className={PAGE}>
-      <div className={CARD}>
-        <h1 className="text-2xl font-bold">Create your account</h1>
+    <AuthLayout title="Create your account">
+      {error && (
+        <p role="alert" className="rounded-lg border border-danger px-3 py-2 text-sm text-danger">
+          {error.message}
+        </p>
+      )}
 
-        {error && (
-          <p role="alert" className="rounded-lg border border-danger px-3 py-2 text-sm text-danger">
-            {error.message}
-          </p>
-        )}
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <FormField
+          label="Name"
+          name="name"
+          autoComplete="name"
+          maxLength={100}
+          required
+          error={error?.fields.name}
+        />
+        <FormField
+          label="Email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          required
+          error={error?.fields.email}
+        />
+        <FormField
+          label="Password"
+          name="password"
+          type="password"
+          autoComplete="new-password"
+          minLength={8}
+          maxLength={128}
+          required
+          error={error?.fields.password}
+        />
+        <FormField
+          label="Confirm password"
+          name="confirm_password"
+          type="password"
+          autoComplete="new-password"
+          required
+          error={error?.fields.confirm_password}
+        />
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <FormField
-            label="Name"
-            name="name"
-            autoComplete="name"
-            maxLength={100}
-            required
-            error={error?.fields.name}
-          />
-          <FormField
-            label="Email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            required
-            error={error?.fields.email}
-          />
-          <FormField
-            label="Password"
-            name="password"
-            type="password"
-            autoComplete="new-password"
-            minLength={8}
-            maxLength={128}
-            required
-            error={error?.fields.password}
-          />
-          <FormField
-            label="Confirm password"
-            name="confirm_password"
-            type="password"
-            autoComplete="new-password"
-            required
-            error={error?.fields.confirm_password}
-          />
-
-          <fieldset className="space-y-1">
-            <legend className="font-medium">I am a</legend>
+        <fieldset>
+          <legend className="pb-2 font-medium">I am a</legend>
+          <div className="grid grid-cols-2 gap-3">
             {ROLE_OPTIONS.map((option, index) => (
-              <label key={option.value} className="flex items-center gap-2">
-                <input
-                  type="radio"
-                  name="role"
-                  value={option.value}
-                  defaultChecked={index === 0}
-                />
-                {option.label}
+              <label
+                key={option.value}
+                className="cursor-pointer rounded-xl border border-border p-3 transition-colors has-checked:border-primary has-checked:bg-primary/10"
+              >
+                <span className="flex items-center gap-2 font-semibold">
+                  <input
+                    type="radio"
+                    name="role"
+                    value={option.value}
+                    defaultChecked={index === 0}
+                  />
+                  {option.label}
+                </span>
+                <span className="block pt-1 text-xs text-muted">{option.hint}</span>
               </label>
             ))}
-            {error?.fields.role && <p className="text-sm text-danger">{error.fields.role}</p>}
-          </fieldset>
+          </div>
+          {error?.fields.role && <p className="text-sm text-danger">{error.fields.role}</p>}
+        </fieldset>
 
-          <label className="flex items-start gap-2 text-sm">
-            <input type="checkbox" name="accept_terms" required className="mt-1" />
-            <span>
-              I accept the{' '}
-              <Link to="/terms" className="text-primary underline">
-                terms
-              </Link>
-            </span>
-          </label>
+        <label className="flex items-start gap-2 text-sm">
+          <input type="checkbox" name="accept_terms" required className="mt-1" />
+          <span>
+            I accept the{' '}
+            <Link to="/terms" className="text-primary underline">
+              terms
+            </Link>
+          </span>
+        </label>
 
-          <SubmitButton pending={submitting} label="Sign up" pendingLabel="Creating account…" />
-        </form>
+        <SubmitButton pending={submitting} label="Sign up" pendingLabel="Creating account…" />
+      </form>
 
-        <p className="text-sm text-muted">
-          Already have an account?{' '}
-          <Link to="/login" className="text-primary underline">
-            Log in
-          </Link>
-        </p>
-      </div>
-    </main>
+      <p className="text-center text-sm text-muted">
+        Already have an account?{' '}
+        <Link to="/login" className="text-primary underline">
+          Log in
+        </Link>
+      </p>
+    </AuthLayout>
   )
 }
